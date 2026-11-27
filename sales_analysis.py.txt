@@ -1,0 +1,45 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# E-commerce sales data
+data = {
+    "Product": ["Laptop", "Mobile", "Headphones", "Tablet", "Smartwatch"],
+    "Category": ["Electronics", "Electronics", "Accessories",
+                 "Electronics", "Accessories"],
+    "Quantity": [5, 10, 15, 7, 12],
+    "Price": [50000, 20000, 2000, 15000, 5000]
+}
+
+df = pd.DataFrame(data)
+
+# Calculate total sales
+df["Total Sales"] = df["Quantity"] * df["Price"]
+
+print("E-COMMERCE SALES DATA ANALYSIS")
+print(df)
+
+# Total revenue
+total_revenue = df["Total Sales"].sum()
+print("\nTotal Revenue:", total_revenue)
+
+# Best selling product by quantity
+best_product = df.loc[df["Quantity"].idxmax(), "Product"]
+print("Best Selling Product:", best_product)
+
+# Highest revenue product
+top_revenue = df.loc[df["Total Sales"].idxmax(), "Product"]
+print("Highest Revenue Product:", top_revenue)
+
+# Category-wise revenue
+category_sales = df.groupby("Category")["Total Sales"].sum()
+print("\nCategory-wise Sales:")
+print(category_sales)
+
+# Sales graph
+plt.bar(df["Product"], df["Total Sales"])
+plt.title("E-commerce Product Sales")
+plt.xlabel("Products")
+plt.ylabel("Total Sales")
+plt.xticks(rotation=20)
+plt.tight_layout()
+plt.show()
